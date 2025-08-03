@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upper Body Yoğunlaştırılmış Program</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS for a Dark, Mysterious, and Enigmatic UI */
+        @media print {
+            body { -webkit-print-color-adjust: exact; color-adjust: exact; }
+            .no-print { display: none; }
+        }
+
+        :root {
+            --primary-accent: #cfcfcf; /* Cold White */
+            --secondary-accent: #0A84FF; /* Deep Digital Blue */
+            --dark-bg: #010103; /* Near Black */
+            --card-bg: rgba(15, 17, 26, 0.6);
+            --border-color: rgba(207, 207, 207, 0.15);
+            --border-hover: var(--primary-accent);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: #c0c0c0;
+            background-image: 
+                radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(0,0,0,0.6);
+            position: relative;
+        }
+        
+        .card::before, .card::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+        .card::before {
+            top: -1px; left: -1px;
+            border-top: 2px solid var(--secondary-accent);
+            border-left: 2px solid var(--secondary-accent);
+        }
+        .card::after {
+            bottom: -1px; right: -1px;
+            border-bottom: 2px solid var(--secondary-accent);
+            border-right: 2px solid var(--secondary-accent);
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+        .card:hover::before, .card:hover::after {
+            opacity: 1;
+        }
+
+
+        .text-glow {
+            text-shadow: 0 0 3px var(--primary-accent);
+        }
+
+        .section-header {
+            border-left: 3px solid var(--secondary-accent);
+            padding-left: 1rem;
+        }
+        
+        .table-header {
+            background-color: rgba(10, 132, 255, 0.1);
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-accent);
+        }
+
+        .tactical-note {
+            background-color: rgba(10, 132, 255, 0.05);
+            border-left: 3px solid var(--secondary-accent);
+            padding: 8px 12px;
+            font-style: italic;
+            color: #aaccff;
+        }
+        
+        .gemini-button {
+            font-family: 'Orbitron', sans-serif;
+            background: transparent;
+            color: var(--primary-accent);
+            border: 1px solid var(--border-color);
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .gemini-button:hover {
+            background: rgba(10, 132, 255, 0.1);
+            border-color: var(--secondary-accent);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(10, 132, 255, 0.3);
+        }
+        .gemini-button:disabled {
+            background: #222;
+            color: #555;
+            border-color: #333;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        
+        #tip-container {
+            min-height: 100px;
+            border: 1px dashed var(--border-color);
+            padding: 1rem;
+            margin-top: 1rem;
+            color: var(--secondary-accent);
+            font-family: monospace;
+            white-space: pre-wrap;
+            background: rgba(0, 5, 10, 0.5);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Header Section -->
+        <header class="text-center mb-16">
+            <h1 class="font-orbitron text-4xl sm:text-6xl font-bold uppercase tracking-widest text-white">Upper Body</h1>
+            <h2 class="font-orbitron text-2xl sm:text-4xl font-bold uppercase text-[var(--primary-accent)] text-glow">Yoğunlaştırılmış Program</h2>
+            <p class="text-gray-500 mt-4 text-lg tracking-wider">Elit Performans Seriyası // Sənəd: GİZLİ</p>
+        </header>
+
+        <!-- Gemini AI Advisor Section -->
+        <section class="mb-12 card p-6 rounded-lg no-print">
+            <div class="section-header">
+                <h3 class="font-orbitron text-2xl font-bold text-[var(--primary-accent)]">SÜNİ ZƏKA MƏSLƏHƏTÇİSİ</h3>
+            </div>
+            <p class="text-gray-400 leading-relaxed my-4">
+                Məşq potensialınızı maksimuma çatdırmaq üçün Gemini süni zəkasından anında fərdi məsləhətlər alın.
+            </p>
+            <button id="gemini-btn" class="gemini-button">Məlumat Tələb Et</button>
+            <div id="tip-container" class="rounded-lg mt-4">
+                // Məlumat axını gözlənilir...
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section class="mb-12 card p-6 rounded-lg">
+            <div class="section-header">
+                <h3 class="font-orbitron text-2xl font-bold text-[var(--primary-accent)]">I. PROTOKOLUN FƏLSƏFƏSİ</h3>
+            </div>
+            <p class="text-gray-400 leading-relaxed mt-4">
+                Bu proqram, davamlı inkişafı təmin etmək üçün elmi əsaslı prinsiplərə söykənir. Məqsəd, sadəcə əzələ kütləsini artırmaq deyil, həm də güclü, simmetrik və estetik cəhətdən təsir edici bir bədən qurmaqdır. Hər bir hərəkət, set və təkrar, bu hədəfə çatmaq üçün xüsusi olaraq seçilmişdir.
+            </p>
+        </section>
+
+        <!-- Weekly Structure Section -->
+        <section class="mb-12 card p-6 rounded-lg">
+            <div class="section-header">
+                <h3 class="font-orbitron text-2xl font-bold text-[var(--primary-accent)]">II. HƏFTƏLİK STRUKTUR</h3>
+            </div>
+             <p class="text-gray-400 leading-relaxed my-4">
+                Proqram, Push/Pull (İtələmə/Dartma) bölgüsü üzərində qurulub. Bu, hər bir əzələ qrupunun optimal bərpa müddəti almasını və həftədə iki dəfə effektiv şəkildə stimullaşdırılmasını təmin edir.
+            </p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="table-header">
+                            <th class="p-3">GÜN</th>
+                            <th class="p-3">SESSİYA</th>
+                            <th class="p-3">FOKUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-800"><td class="p-3 font-bold">GÜN 1</td><td class="p-3 text-[var(--secondary-accent)] font-bold">PUSH A</td><td class="p-3">Gövdə Gücü və Həcmi</td></tr>
+                        <tr class="border-b border-gray-800"><td class="p-3 font-bold">GÜN 2</td><td class="p-3 text-[var(--secondary-accent)] font-bold">PULL A</td><td class="p-3">Kürək Qalınlığı və Gücü</td></tr>
+                        <tr class="border-b border-gray-800 bg-black/20"><td class="p-3 font-bold">GÜN 3</td><td class="p-3 text-gray-600">DİNLƏNMƏ</td><td class="p-3 text-gray-600">Sistem Bərpası</td></tr>
+                        <tr class="border-b border-gray-800"><td class="p-3 font-bold">GÜN 4</td><td class="p-3 text-[var(--secondary-accent)] font-bold">PUSH B</td><td class="p-3">Çiyin Genişliyi və Detalı</td></tr>
+                        <tr class="border-b border-gray-800"><td class="p-3 font-bold">GÜN 5</td><td class="p-3 text-[var(--secondary-accent)] font-bold">PULL B</td><td class="p-3">Kürək Genişliyi (V-Forma)</td></tr>
+                        <tr class="border-b border-gray-800 bg-black/20"><td class="p-3 font-bold">GÜN 6</td><td class="p-3 text-gray-600">DİNLƏNMƏ</td><td class="p-3 text-gray-600">Sistem Bərpası</td></tr>
+                        <tr class="bg-black/20"><td class="p-3 font-bold">GÜN 7</td><td class="p-3 text-gray-600">DİNLƏNMƏ</td><td class="p-3 text-gray-600">Sistem Yenilənməsi</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Workout Sessions Section -->
+        <section class="mb-12">
+            <div class="section-header mb-6">
+                <h3 class="font-orbitron text-3xl font-bold text-[var(--primary-accent)]">III. MƏŞQ SESSİYALARI</h3>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card p-6 rounded-lg"><h4 class="font-orbitron text-xl font-bold text-white mb-4">PUSH A: GÖVDƏ FOKUSLU</h4><div class="space-y-4"><div><strong class="text-lg text-white">Incline Dumbbell Press</strong><p class="text-gray-400">4 x 8-10</p><p class="tactical-note mt-1">Üst sinəyə fokuslan. Hərəkətin neqativ fazasını yavaşlat.</p></div><div><strong class="text-lg text-white">Flat Barbell Bench Press</strong><p class="text-gray-400">3 x 8-10</p><p class="tactical-note mt-1">Gücün təməli. Formanı qoru, tam hərəkət diapazonu.</p></div><div><strong class="text-lg text-white">Dumbbell Lateral Raise</strong><p class="text-gray-400">4 x 12-15</p><p class="tactical-note mt-1">Çiyinlərin yan hissəsi üçün. Çitinqi minimuma endir.</p></div><div><strong class="text-lg text-white">Cable Crossover</strong><p class="text-gray-400">3 x 12-15</p><p class="tactical-note mt-1">Sinəni pik nöqtədə tam sıx. Hərəkəti hiss et.</p></div><div><strong class="text-lg text-white">Dips</strong><p class="text-gray-400">3 x Max Reps</p><p class="tactical-note mt-1">Bədən çəkisi ilə. Gövdəni bir az önə əyərək sinəyə vur.</p></div><div><strong class="text-lg text-white">Triceps Pushdown</strong><p class="text-gray-400">3 x 10-12</p><p class="tactical-note mt-1">Dirsəkləri sabit saxla, yalnız tricepslə işlə.</p></div></div></div>
+                <div class="card p-6 rounded-lg"><h4 class="font-orbitron text-xl font-bold text-white mb-4">PULL A: KÜRƏK FOKUSLU</h4><div class="space-y-4"><div><strong class="text-lg text-white">Weighted Pull-Ups</strong><p class="text-gray-400">4 x 6-8</p><p class="tactical-note mt-1">Kürək eni üçün ən yaxşı hərəkət. Bacarmırsansa, köməkli et.</p></div><div><strong class="text-lg text-white">Barbell Row</strong><p class="text-gray-400">4 x 8-10</p><p class="tactical-note mt-1">Kürək qalınlığı üçün. Belini düz tut, çəki kürəyinlə çək.</p></div><div><strong class="text-lg text-white">Seated Cable Row</strong><p class="text-gray-400">3 x 10-12</p><p class="tactical-note mt-1">Kürək sümüklərini bir-birinə sıx. Tam açılış və sıxılma.</p></div><div><strong class="text-lg text-white">Face Pulls</strong><p class="text-gray-400">3 x 15-20</p><p class="tactical-note mt-1">Arxa çiyin və rototor manjet sağlamlığı üçün vacibdir.</p></div><div><strong class="text-lg text-white">Barbell Curl</strong><p class="text-gray-400">4 x 10-12</p><p class="tactical-note mt-1">Biceps kütləsi üçün təməl. Bədəni yelləmə.</p></div><div><strong class="text-lg text-white">Hammer Curl</strong><p class="text-gray-400">3 x 10-12</p><p class="tactical-note mt-1">Ön qol və brachialis əzələsini gücləndirir.</p></div></div></div>
+                <div class="card p-6 rounded-lg"><h4 class="font-orbitron text-xl font-bold text-white mb-4">PUSH B: ÇİYİN FOKUSLU</h4><div class="space-y-4"><div><strong class="text-lg text-white">Seated Overhead Press</strong><p class="text-gray-400">4 x 8-10</p><p class="tactical-note mt-1">Çiyinlərin ümumi gücü və 3D görünüşü üçün.</p></div><div><strong class="text-lg text-white">Smith Machine Incline Press</strong><p class="text-gray-400">4 x 8-10</p><p class="tactical-note mt-1">Sabit trayektoriya ilə üst sinəyə daha çox fokuslan.</p></div><div><strong class="text-lg text-white">Dumbbell Lateral Raise</strong><p class="text-gray-400">5 x 12-15</p><p class="tactical-note mt-1">Yüksək həcmlə çiyinlərdə "pump" hissini maksimuma çatdır.</p></div><div><strong class="text-lg text-white">Incline Dumbbell Fly</strong><p class="text-gray-400">3 x 12-15</p><p class="tactical-note mt-1">Sinə liflərini tam gərginləşdirərək çalışdır.</p></div><div><strong class="text-lg text-white">Skull Crushers</strong><p class="text-gray-400">3 x 10-12</p><p class="tactical-note mt-1">Tricepsin uzun başını hədəfləyən effektiv izolyasiya.</p></div><div><strong class="text-lg text-white">Single Arm Overhead Extension</strong><p class="text-gray-400">3 x 10-12</p><p class="tactical-note mt-1">Hər qolu ayrı-ayrılıqda işlədərək simmetriyanı qoru.</p></div></div></div>
+                <div class="card p-6 rounded-lg"><h4 class="font-orbitron text-xl font-bold text-white mb-4">PULL B: V-FORMASI FOKUSLU</h4><div class="space-y-4"><div><strong class="text-lg text-white">Lat Pulldown (Wide Grip)</strong><p class="text-gray-400">4 x 10-12</p><p class="tactical-note mt-1">"Qanad" əzələlərini (latissimus dorsi) hədəflə.</p></div><div><strong class="text-lg text-white">T-Bar Row</strong><p class="text-gray-400">4 x 8-10</p><p class="tactical-note mt-1">Kürəyin mərkəzini və qalınlığını artırmaq üçün.</p></div><div><strong class="text-lg text-white">Dumbbell Pullover</strong><p class="text-gray-400">3 x 10-12</p><p class="tactical-note mt-1">Döş qəfəsini genişləndirir və serratus əzələlərini vurğulayır.</p></div><div><strong class="text-lg text-white">Dumbbell Shrugs</strong><p class="text-gray-400">4 x 12-15</p><p class="tactical-note mt-1">Trapesiya əzələləri üçün. Yuxarıda 1-2 saniyə saxla.</p></div><div><strong class="text-lg text-white">EZ Bar Curl</strong><p class="text-gray-400">4 x 10-12</p><p class="tactical-note mt-1">Biləklərə düşən təzyiqi azaldır, bicepsə fokuslanır.</p></div><div><strong class="text-lg text-white">Incline Dumbbell Curl</strong><p class="text-gray-400">3 x 12-15</p><p class="tactical-note mt-1">Bicepsin uzun başını tam gərginlik altında işlədir.</p></div></div></div>
+            </div>
+        </section>
+
+        <!-- Development Principles Section -->
+        <section class="mb-12">
+             <div class="section-header mb-6">
+                <h3 class="font-orbitron text-3xl font-bold text-[var(--primary-accent)]">IV. İNKİŞAF PRİNSİPLƏRİ</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card p-6 rounded-lg text-center"><h4 class="font-orbitron text-xl text-white mb-2">Proqressiv Yüklənmə</h4><p class="text-gray-400">İnkişafın dayanmaması üçün hər həftə ya çəkini, ya təkrar sayını, ya da set sayını artırmağa çalış. Əzələlərin daima yeni bir stressə ehtiyacı var.</p></div>
+                <div class="card p-6 rounded-lg text-center"><h4 class="font-orbitron text-xl text-white mb-2">Forma > Çəki</h4><p class="text-gray-400">Düzgün forma, ağır çəkidən daha vacibdir. Eqonu kənara qoy. Düzgün forma inkişafa, səhv forma isə zədəyə aparır.</p></div>
+                <div class="card p-6 rounded-lg text-center"><h4 class="font-orbitron text-xl text-white mb-2">Qidalanma və Bərpa</h4><p class="text-gray-400">Məşq sadəcə bir qığılcımdır. Əsl böyümə, kifayət qədər zülal, kalori və yuxu ilə təmin olunur. Gündə ən az 7-8 saat yuxu hədəflə.</p></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Gemini API Call Logic
+        const geminiBtn = document.getElementById('gemini-btn');
+        const tipContainer = document.getElementById('tip-container');
+
+        geminiBtn.addEventListener('click', async () => {
+            geminiBtn.disabled = true;
+            tipContainer.textContent = '// Süni zəka düşünür... Sistemə qoşulur...';
+            geminiBtn.textContent = '...DEŞİFRƏLƏNİR...';
+            
+            const apiKey = ""; // API key will be provided by the environment
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            
+            const prompt = "Provide a short, powerful fitness or nutrition tip in Azerbaijani for someone following an intense upper body workout program focused on aesthetics and performance. The tone should be motivating, direct, and sound like it's from a futuristic AI coach. Keep it to 2-3 sentences.";
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: prompt
+                            }]
+                        }]
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API sorğusu uğursuz oldu: ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                if (data.candidates && data.candidates.length > 0 && data.candidates[0].content.parts.length > 0) {
+                    const tip = data.candidates[0].content.parts[0].text;
+                    tipContainer.textContent = `> ${tip}`;
+                } else {
+                    throw new Error('API-dən məsləhət alına bilmədi.');
+                }
+
+            } catch (error) {
+                console.error('Gemini API Error:', error);
+                tipContainer.textContent = '// XƏTA: Sistemlə əlaqə qurula bilmədi. Şəbəkə bağlantısını yoxlayın və yenidən cəhd edin.';
+            } finally {
+                geminiBtn.disabled = false;
+                geminiBtn.textContent = 'Məlumat Tələb Et';
+            }
+        });
+    </script>
+</body>
+</html>
+"# idman" 
